@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biskits - Coffee · Brunch · Sizzlers | Manchester</title>
+  <meta name="description" content="Manchester's Most Instagrammable Brunch. Halal diner and brunch café at 478 Wilmslow Road, Withington, Manchester.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --color-primary: #7B2D3C;
+      --color-secondary: #C17A8A;
+      --color-accent: #B8943F;
+      --color-bg: #FAF0E6;
+      --color-surface: #F2D9DE;
+      --color-text: #2C2C2C;
+      --color-white: #FFFFFF;
+      --max-w: 1200px;
+      --radius: 8px;
+      --radius-lg: 16px;
+      --gutter: 24px;
+      --shadow-card: 0 4px 20px rgba(123,45,60,0.10);
+      --shadow-hover: 0 12px 40px rgba(123,45,60,0.22);
+      --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+      --ease-out: cubic-bezier(0.16,1,0.3,1);
+      --ease-smooth: cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    @media (pointer: coarse) { body { cursor: auto; } }
+
+    /* Grain */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 9997; opacity: 0.3;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    /* ── Cursor ── */
+    .c-dot, .c-ring {
+      position: fixed; pointer-events: none; z-index: 9998;
+      border-radius: 50%; top: 0; left: 0; will-change: transform;
+    }
+    .c-dot {
+      width: 8px; height: 8px; background: var(--color-accent);
+      transform: translate(-50%,-50%);
+      transition: width .2s var(--ease-smooth), height .2s var(--ease-smooth), background .2s ease;
+    }
+    .c-dot.h { width: 14px; height: 14px; background: var(--color-secondary); }
+    .c-ring {
+      width: 36px; height: 36px; border: 1.5px solid rgba(184,148,63,0.55);
+      transform: translate(-50%,-50%);
+      transition: width .3s var(--ease-smooth), height .3s var(--ease-smooth), border-color .3s ease;
+    }
+    .c-ring.h { width: 54px; height: 54px; border-color: rgba(184,148,63,0.3); }
+    @media (pointer: coarse) { .c-dot, .c-ring { display: none; } }
+
+    /* ── Scroll progress ── */
+    .scroll-prog {
+      position: fixed; top: 0; left: 0; height: 3px; z-index: 201; width: 0%;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+      transition: width 0.1s linear;
+    }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: var(--color-primary);
+      transition: box-shadow .3s ease;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(123,45,60,0.4); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+
+    .nav-logo { opacity: 0; animation: slideDown .7s var(--ease-out) .1s forwards; }
+    .nav-logo img { height: 42px; width: auto; border-radius: 4px; object-fit: contain; }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links li { opacity: 0; animation: slideDown .6s var(--ease-out) forwards; }
+    .nav-links li:nth-child(1) { animation-delay: .22s; }
+    .nav-links li:nth-child(2) { animation-delay: .3s; }
+    .nav-links li:nth-child(3) { animation-delay: .38s; }
+    .nav-links li:nth-child(4) { animation-delay: .46s; }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 15px;
+      color: var(--color-white); text-decoration: none; letter-spacing: .02em;
+      position: relative; transition: color .25s ease; cursor: none;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--color-accent);
+      transition: width .3s var(--ease-out);
+    }
+    .nav-links a:hover { color: var(--color-accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .btn-nav {
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px;
+      letter-spacing: .06em; text-transform: uppercase;
+      background: var(--color-accent); color: var(--color-white);
+      padding: 11px 22px; border-radius: var(--radius); text-decoration: none;
+      display: inline-block; cursor: none; overflow: hidden; position: relative;
+      opacity: 0; animation: slideDown .6s var(--ease-out) .54s forwards;
+      transition: background .25s ease, transform .2s ease, box-shadow .25s ease;
+    }
+    .btn-nav::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: left .5s ease;
+    }
+    .btn-nav:hover::before { left: 100%; }
+    .btn-nav:hover { background: #C9A84C; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(184,148,63,.4); }
+    .btn-nav:active { transform: translateY(0); }
+
+    .mobile-toggle { display: none; background: none; border: none; color: white; cursor: pointer; padding: 6px; }
+
+    /* ── Buttons ── */
+    .btn-gold, .btn-primary, .btn-outline, .btn-secondary {
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 16px 32px; border-radius: var(--radius); text-decoration: none;
+      display: inline-block; cursor: none; position: relative; overflow: hidden; border: none;
+    }
+    .btn-gold, .btn-primary { color: var(--color-white); }
+    .btn-gold { background: var(--color-accent); transition: background .25s ease, transform .2s ease, box-shadow .25s ease; }
+    .btn-primary { background: var(--color-primary); transition: background .25s ease, transform .2s ease, box-shadow .25s ease; }
+    .btn-outline {
+      background: transparent; color: var(--color-white);
+      border: 1.5px solid rgba(255,255,255,.45);
+      transition: border-color .25s ease, background .25s ease, transform .2s ease;
+    }
+    .btn-secondary {
+      background: transparent; color: var(--color-primary);
+      border: 1px solid var(--color-primary);
+      transition: background .25s ease, transform .2s ease;
+    }
+    .btn-gold::before, .btn-primary::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      transition: left .5s ease;
+    }
+    .btn-gold:hover::before, .btn-primary:hover::before { left: 100%; }
+    .btn-gold:hover { background: #C9A84C; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(184,148,63,.45); }
+    .btn-primary:hover { background: #9B4A5C; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(123,45,60,.4); }
+    .btn-outline:hover { border-color: rgba(255,255,255,.9); background: rgba(255,255,255,.1); transform: translateY(-2px); }
+    .btn-secondary:hover { background: var(--color-surface); transform: translateY(-2px); }
+    .btn-gold:active, .btn-primary:active, .btn-outline:active, .btn-secondary:active { transform: translateY(0); }
+    .btn-gold:focus-visible { outline: 3px solid var(--color-white); outline-offset: 3px; }
+    .btn-primary:focus-visible, .btn-outline:focus-visible, .btn-secondary:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center; overflow: hidden;
+      background: #1E0A0F;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; will-change: transform;
+      background:
+        radial-gradient(ellipse at 72% 38%, rgba(155,65,45,.55) 0%, transparent 48%),
+        radial-gradient(ellipse at 28% 72%, rgba(75,18,28,.75) 0%, transparent 48%),
+        radial-gradient(ellipse at 55% 85%, rgba(184,148,63,.12) 0%, transparent 35%),
+        linear-gradient(145deg, #1E0A0F 0%, #3D1520 28%, #6B2535 55%, #7B2D3C 72%, #2C0E18 100%);
+    }
+    /* Animated hero grain */
+    .hero-bg::after {
+      content: ''; position: absolute; inset: -50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      opacity: .45; animation: grainShift .7s steps(1) infinite;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(30,10,15,.5) 0%, rgba(0,0,0,.05) 50%, rgba(20,8,12,.4) 100%);
+    }
+    .hero-glow { position: absolute; pointer-events: none; border-radius: 50%; will-change: transform; }
+    .hero-glow-1 {
+      width: 700px; height: 700px; top: -120px; right: -80px;
+      background: radial-gradient(circle, rgba(184,148,63,.2) 0%, transparent 65%);
+    }
+    .hero-glow-2 {
+      width: 500px; height: 500px; bottom: 0; left: -100px;
+      background: radial-gradient(circle, rgba(193,122,138,.22) 0%, transparent 65%);
+    }
+    /* Particles container */
+    #hero-particles { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+
+    .hero-content { position: relative; z-index: 2; padding-top: 72px; padding-bottom: 80px; }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Montserrat', sans-serif; font-weight: 300; font-style: italic;
+      font-size: 13px; letter-spacing: .08em; color: var(--color-accent);
+      background: rgba(184,148,63,.1); border: 1px solid rgba(184,148,63,.3);
+      padding: 7px 18px; border-radius: 100px; margin-bottom: 28px;
+      opacity: 0; animation: fadeUp .9s var(--ease-out) .3s forwards;
+    }
+    .hero-pill::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--color-accent); display: block;
+      animation: pillPulse 2s ease-in-out infinite;
+    }
+
+    /* Word-split title */
+    .hero-title {
+      font-family: 'Playfair Display', serif; font-weight: 700;
+      font-size: clamp(44px, 6.5vw, 72px); color: var(--color-white);
+      line-height: 1.08; letter-spacing: -.03em; margin-bottom: 28px;
+    }
+    .hero-title em { font-style: italic; color: var(--color-accent); }
+    .w-wrap { overflow: hidden; display: inline-block; vertical-align: bottom; }
+    .w-inner {
+      display: inline-block;
+      transform: translateY(110%); opacity: 0;
+      animation: wordSlide .8s var(--ease-out) forwards;
+    }
+    .w-sp { display: inline-block; width: .28em; }
+
+    .hero-tagline {
+      font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 17px;
+      color: rgba(250,240,230,.82); line-height: 1.75; max-width: 500px; margin-bottom: 44px;
+      opacity: 0; animation: fadeUp .9s var(--ease-out) 1.2s forwards;
+    }
+    .hero-ctas {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .9s var(--ease-out) 1.4s forwards;
+    }
+
+    /* Category pills - right side */
+    .hero-cats {
+      position: absolute; bottom: 80px; right: 40px; z-index: 2;
+      display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+    }
+    .hero-cat {
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 11px;
+      letter-spacing: .12em; text-transform: uppercase;
+      background: rgba(250,240,230,.07); border: 1px solid rgba(250,240,230,.14);
+      color: rgba(250,240,230,.65); padding: 6px 14px; border-radius: 100px;
+      opacity: 0; animation: slideRight .7s var(--ease-out) forwards;
+    }
+    .hero-cat:nth-child(1) { animation-delay: 1.55s; }
+    .hero-cat:nth-child(2) { animation-delay: 1.7s; }
+    .hero-cat:nth-child(3) { animation-delay: 1.85s; }
+
+    .hero-scroll-hint {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 2;
+      opacity: 0; animation: fadeUp .9s var(--ease-out) 2s forwards;
+    }
+    .hero-scroll-hint span {
+      font-family: 'Montserrat', sans-serif; font-weight: 300; font-style: italic;
+      font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(250,240,230,.5);
+    }
+    .scroll-bar {
+      width: 1px; height: 52px;
+      background: linear-gradient(to bottom, rgba(184,148,63,.85), transparent);
+      animation: scrollDrop 2s ease-in-out infinite;
+    }
+
+    /* ── ABOUT ── */
+    .about-section { padding: 80px 0; background: var(--color-bg); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 88px; align-items: center; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 11px;
+      letter-spacing: .18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ''; width: 30px; height: 2px; background: var(--color-accent); display: block; flex-shrink: 0; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 36px;
+      color: var(--color-primary); letter-spacing: -.02em; line-height: 1.2; margin-bottom: 24px;
+    }
+    .body-text {
+      font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 15.5px;
+      color: var(--color-text); line-height: 1.8; margin-bottom: 18px;
+    }
+
+    .about-stats {
+      display: flex; gap: 40px; margin-top: 40px; padding-top: 32px;
+      border-top: 1px solid var(--color-surface);
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 34px;
+      color: var(--color-primary); line-height: 1;
+    }
+    .stat-lbl {
+      font-family: 'Montserrat', sans-serif; font-weight: 300; font-style: italic;
+      font-size: 12px; color: var(--color-secondary); margin-top: 5px;
+    }
+
+    .about-img-wrap { position: relative; }
+    .about-img-wrap::before {
+      content: ''; position: absolute; top: -18px; right: -18px; width: 100%; height: 100%;
+      border: 2px solid var(--color-accent); border-radius: var(--radius-lg); z-index: 0;
+      transition: transform .5s var(--ease-spring);
+    }
+    .about-img-wrap:hover::before { transform: translate(5px, 5px); }
+
+    .about-img-clip {
+      border-radius: var(--radius-lg); overflow: hidden; position: relative; z-index: 1;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 1.1s var(--ease-out);
+    }
+    .about-img-clip.in { clip-path: inset(0 0 0% 0); }
+    .about-img-clip img {
+      width: 100%; height: 500px; object-fit: cover;
+      filter: contrast(1.05) saturate(1.1); display: block;
+      transition: transform .6s var(--ease-smooth);
+    }
+    .about-img-wrap:hover .about-img-clip img { transform: scale(1.04); }
+
+    .halal-badge {
+      position: absolute; bottom: -18px; left: -18px; z-index: 3;
+      background: var(--color-primary); width: 92px; height: 92px;
+      border-radius: 50%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      border: 3px solid var(--color-accent); box-shadow: 0 4px 18px rgba(123,45,60,.35);
+      transform: scale(0) rotate(-15deg); opacity: 0;
+      transition: transform .5s var(--ease-spring), opacity .3s ease;
+    }
+    .halal-badge.in { transform: scale(1) rotate(0deg); opacity: 1; }
+    .halal-badge .hb-main {
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px;
+      color: var(--color-accent); line-height: 1;
+    }
+    .halal-badge .hb-sub {
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 9px;
+      letter-spacing: .1em; text-transform: uppercase; color: rgba(250,240,230,.75); margin-top: 3px;
+    }
+
+    /* ── MENU ── */
+    .menu-section { padding: 80px 0; background: var(--color-white); }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header .eyebrow { justify-content: center; }
+    .section-header .eyebrow::before, .section-header .eyebrow::after {
+      content: ''; width: 30px; height: 2px; background: var(--color-accent); display: block; flex-shrink: 0;
+    }
+    .section-sub {
+      font-family: 'Montserrat', sans-serif; font-weight: 400; font-style: italic;
+      font-size: 15px; color: var(--color-secondary); max-width: 460px; margin: 0 auto;
+    }
+    .gold-rule { width: 56px; height: 2px; background: var(--color-accent); margin: 0 auto; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--gutter); }
+
+    /* 3D tilt card */
+    .menu-card {
+      border-radius: var(--radius-lg); overflow: visible;
+      transform-style: preserve-3d; will-change: transform;
+      position: relative;
+    }
+    .menu-card:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+
+    .card-inner {
+      border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--color-white); border: 1px solid var(--color-surface);
+      box-shadow: var(--shadow-card); position: relative;
+      transition: box-shadow .25s ease;
+    }
+    .card-sheen {
+      position: absolute; inset: 0; z-index: 10; border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, transparent 60%);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .menu-card:hover .card-sheen { opacity: 1; }
+
+    .card-img { position: relative; height: 224px; overflow: hidden; }
+    .card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: contrast(1.05) saturate(1.1);
+      transition: transform .6s var(--ease-smooth);
+    }
+    .menu-card:hover .card-img img { transform: scale(1.08); }
+    .card-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(123,45,60,.6) 0%, transparent 55%);
+    }
+
+    .card-tag {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      background: var(--color-surface); color: var(--color-primary);
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 10px;
+      letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px;
+    }
+
+    .card-body { padding: 24px; }
+    .card-name {
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px;
+      color: var(--color-primary); margin-bottom: 10px; line-height: 1.2;
+    }
+    .card-desc {
+      font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 13.5px;
+      color: var(--color-text); line-height: 1.65; margin-bottom: 18px;
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; border-top: 1px solid var(--color-surface);
+    }
+    .card-price {
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 21px;
+      background: linear-gradient(90deg, var(--color-accent) 0%, #E0BB6A 50%, var(--color-accent) 100%);
+      background-size: 200% auto; -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      animation: shimmerText 3s linear infinite;
+    }
+    .card-halal {
+      display: flex; align-items: center; gap: 5px;
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 10px;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--color-secondary);
+    }
+    .hdot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-secondary); }
+    .menu-cta { text-align: center; margin-top: 52px; }
+
+    /* ── ATMOSPHERE ── */
+    .atmo-section { padding: 80px 0 0; background: var(--color-surface); overflow: hidden; }
+    .atmo-scroll-outer {
+      overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none; -ms-overflow-style: none;
+      padding-bottom: 40px; margin-top: 48px; cursor: grab;
+    }
+    .atmo-scroll-outer::-webkit-scrollbar { display: none; }
+    .atmo-scroll-outer.grabbing { cursor: grabbing; }
+    .atmo-track {
+      display: flex; gap: 16px; padding: 0 32px;
+      width: max-content; align-items: flex-start;
+      min-height: 520px;
+    }
+    .atmo-item {
+      flex-shrink: 0; border-radius: var(--radius-lg); overflow: hidden; position: relative;
+    }
+    .atmo-item img { display: block; object-fit: cover; filter: contrast(1.05) saturate(1.1); transition: transform .5s var(--ease-smooth); }
+    .atmo-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(123,45,60,.55) 0%, transparent 50%);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .atmo-item:hover img { transform: scale(1.05); }
+    .atmo-item:hover::after { opacity: 1; }
+
+    .atmo-hint {
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      padding: 20px 0 32px;
+    }
+    .atmo-hint span {
+      font-family: 'Montserrat', sans-serif; font-weight: 300; font-style: italic;
+      font-size: 12px; letter-spacing: .1em; color: var(--color-secondary);
+    }
+    .atmo-arrow { color: var(--color-accent); animation: arrowBounce 1.5s ease-in-out infinite; }
+    .atmo-arrow + .atmo-arrow { animation-delay: .2s; }
+
+    /* ── TESTIMONIALS ── */
+    .t-section {
+      padding: 80px 0; background: var(--color-primary);
+      position: relative; overflow: hidden;
+    }
+    .t-section::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 50%, rgba(184,148,63,.15) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(193,122,138,.12) 0%, transparent 55%);
+    }
+    .big-q {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      font-family: 'Playfair Display', serif; font-size: 300px;
+      color: rgba(184,148,63,.055); line-height: .9; pointer-events: none;
+      user-select: none; z-index: 0; letter-spacing: -.05em;
+    }
+    .t-section .section-title { color: var(--color-white); }
+    .t-section .eyebrow { color: var(--color-accent); }
+    .t-section .eyebrow::before, .t-section .eyebrow::after { background: var(--color-accent); }
+
+    .carousel { overflow: hidden; position: relative; z-index: 2; }
+    .car-track { display: flex; transition: transform .65s var(--ease-out); }
+    .t-card { flex: 0 0 100%; padding: 0 80px; text-align: center; }
+    .stars { display: flex; justify-content: center; gap: 4px; margin-bottom: 26px; }
+    .star { color: var(--color-accent); font-size: 20px; display: inline-block; }
+
+    .t-quote {
+      font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic;
+      font-size: 22px; color: var(--color-white); line-height: 1.7;
+      max-width: 680px; margin: 0 auto 32px;
+    }
+    .t-author {
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent);
+    }
+    .t-source {
+      font-family: 'Montserrat', sans-serif; font-weight: 300; font-style: italic;
+      font-size: 12px; color: rgba(250,240,230,.55); margin-top: 4px;
+    }
+
+    .car-controls { display: flex; justify-content: center; gap: 14px; align-items: center; margin-top: 44px; position: relative; z-index: 2; }
+    .car-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(184,148,63,.4); background: transparent;
+      color: var(--color-accent); cursor: none; display: flex; align-items: center; justify-content: center;
+      transition: background .25s ease, border-color .25s ease, transform .2s var(--ease-spring);
+    }
+    .car-btn:hover { background: rgba(184,148,63,.15); border-color: var(--color-accent); transform: scale(1.12); }
+    .car-btn:active { transform: scale(.9); }
+    .car-btn:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+    .car-dots { display: flex; gap: 8px; }
+    .car-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(250,240,230,.25); border: none; cursor: none;
+      transition: background .25s ease, transform .3s var(--ease-spring);
+    }
+    .car-dot.on { background: var(--color-accent); transform: scale(1.4); }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      padding: 80px 0; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #3D1520 0%, #7B2D3C 50%, #4A1A28 100%);
+    }
+    .cta-band::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 80% 50%, rgba(184,148,63,.18) 0%, transparent 50%),
+        radial-gradient(circle at 20% 50%, rgba(193,122,138,.12) 0%, transparent 50%);
+    }
+    .cta-inner {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .cta-text h2 {
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 40px;
+      color: var(--color-white); letter-spacing: -.02em; line-height: 1.2; margin-bottom: 8px;
+    }
+    .cta-text h2 em { font-style: italic; color: var(--color-accent); }
+    .cta-text p {
+      font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 15px;
+      color: rgba(250,240,230,.7);
+    }
+    .cta-divider {
+      width: 2px; height: 80px; flex-shrink: 0;
+      background: linear-gradient(to bottom, transparent, rgba(184,148,63,.5), transparent);
+    }
+    .cta-actions { display: flex; gap: 12px; flex-shrink: 0; }
+
+    /* ── FIND US ── */
+    .find-section { padding: 80px 0; background: var(--color-bg); }
+    .find-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+
+    .info-block { margin-bottom: 32px; }
+    .info-label {
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 11px;
+      letter-spacing: .18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 8px;
+    }
+    .info-val { font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 15px; color: var(--color-text); line-height: 1.75; }
+    .info-val a { color: var(--color-primary); text-decoration: none; transition: color .2s ease; }
+    .info-val a:hover { color: var(--color-accent); }
+
+    .hours-list { display: flex; flex-direction: column; }
+    .hours-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 8px; border-bottom: 1px solid var(--color-surface);
+      font-family: 'Montserrat', sans-serif; font-size: 14px;
+      transition: background .2s ease, padding-left .2s ease;
+      border-radius: 4px;
+    }
+    .hours-row:hover { background: rgba(242,217,222,.35); padding-left: 14px; }
+    .hours-day { font-weight: 600; color: var(--color-text); }
+    .hours-time { font-weight: 400; color: var(--color-secondary); }
+
+    .find-ctas { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+
+    .map-wrap {
+      border-radius: var(--radius-lg); overflow: hidden; height: 460px;
+      box-shadow: var(--shadow-hover);
+      transition: transform .3s var(--ease-smooth), box-shadow .3s ease;
+    }
+    .map-wrap:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(123,45,60,.25); }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--color-text); color: var(--color-bg);
+      padding: 64px 0 32px; border-top: 3px solid var(--color-accent);
+    }
+    .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 56px; margin-bottom: 56px; }
+    .foot-logo img { height: 38px; width: auto; border-radius: 3px; filter: brightness(0) invert(1); opacity: .85; margin-bottom: 14px; }
+    .foot-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: var(--color-accent); margin-bottom: 14px; }
+    .foot-desc { font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 13.5px; color: rgba(250,240,230,.55); line-height: 1.75; max-width: 280px; }
+
+    .social-row { display: flex; gap: 10px; margin-top: 22px; }
+    .social-a {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(184,148,63,.3); color: rgba(250,240,230,.55);
+      display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: none;
+      transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s var(--ease-spring);
+    }
+    .social-a:hover { background: rgba(184,148,63,.15); border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-3px) scale(1.1); }
+    .social-a:active { transform: translateY(0) scale(.95); }
+    .social-a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+
+    .foot-col-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 20px; }
+    .foot-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .foot-links a {
+      font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 14px;
+      color: rgba(250,240,230,.6); text-decoration: none; display: inline-block;
+      transition: color .25s ease, transform .25s var(--ease-spring);
+    }
+    .foot-links a:hover { color: var(--color-accent); transform: translateX(4px); }
+
+    .foot-bottom { padding-top: 28px; border-top: 1px solid rgba(250,240,230,.08); display: flex; align-items: center; justify-content: space-between; }
+    .foot-copy { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 12.5px; color: rgba(250,240,230,.35); }
+    .foot-cert { display: flex; align-items: center; gap: 6px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .06em; color: var(--color-accent); }
+
+    /* ── REVEAL SYSTEM ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .75s var(--ease-out), transform .75s var(--ease-out); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-l { opacity: 0; transform: translateX(-44px); transition: opacity .75s var(--ease-out), transform .75s var(--ease-out); }
+    .reveal-l.in { opacity: 1; transform: translateX(0); }
+    .reveal-r { opacity: 0; transform: translateX(44px); transition: opacity .75s var(--ease-out), transform .75s var(--ease-out); }
+    .reveal-r.in { opacity: 1; transform: translateX(0); }
+    .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; } .d4 { transition-delay: .4s; }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideRight { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes wordSlide { from { transform: translateY(110%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes scrollDrop { 0%,100% { opacity: .4; transform: scaleY(1); } 50% { opacity: .9; transform: scaleY(.65); } }
+    @keyframes pillPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .4; } }
+    @keyframes shimmerText { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+    @keyframes grainShift {
+      0%   { transform: translate(0,0); }
+      20%  { transform: translate(-3px,2px); }
+      40%  { transform: translate(3px,-2px); }
+      60%  { transform: translate(-2px,-3px); }
+      80%  { transform: translate(2px,3px); }
+      100% { transform: translate(0,0); }
+    }
+    @keyframes particleFly {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      8%   { opacity: .55; }
+      92%  { opacity: .25; }
+      100% { transform: translateY(-110vh) translateX(var(--dx,30px)); opacity: 0; }
+    }
+    @keyframes arrowBounce { 0%,100% { transform: translateX(0); opacity: .5; } 50% { transform: translateX(6px); opacity: 1; } }
+    @keyframes starPop { 0% { transform: scale(0); opacity: 0; } 70% { transform: scale(1.3); } 100% { transform: scale(1); opacity: 1; } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 56px; }
+      .menu-grid { grid-template-columns: repeat(2,1fr); }
+      .find-grid { grid-template-columns: 1fr; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .cta-inner { flex-direction: column; text-align: center; }
+      .cta-divider { display: none; }
+      .hero-cats { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 72px; left: 0; right: 0;
+        background: var(--color-primary); padding: 28px 32px; gap: 20px; z-index: 199;
+        box-shadow: 0 8px 24px rgba(123,45,60,.4);
+      }
+      .mobile-toggle { display: flex; }
+      .btn-nav { display: none; }
+      .hero-title { font-size: 38px; }
+      .foot-grid { grid-template-columns: 1fr; gap: 36px; }
+      .foot-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .t-card { padding: 0 24px; }
+      .big-q { font-size: 180px; }
+    }
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; }
+      .about-stats { gap: 24px; }
+      .find-ctas { flex-direction: column; }
+      .cta-actions { flex-direction: column; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="c-dot" id="cDot"></div>
+  <div class="c-ring" id="cRing"></div>
+  <!-- Scroll progress -->
+  <div class="scroll-prog" id="scrollProg"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="Biskits - Home">
+          <img src="brand_assets/bikits_logo.jpg" alt="Biskits">
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#atmosphere">Atmosphere</a></li>
+          <li><a href="#find-us">Find Us</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="#find-us" class="btn-nav">Reserve a Table</a>
+          <button class="mobile-toggle" id="mobileBtn" aria-label="Toggle navigation" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-glow hero-glow-1" id="hg1"></div>
+    <div class="hero-glow hero-glow-2" id="hg2"></div>
+    <div id="hero-particles"></div>
+    <div class="container hero-content">
+      <span class="hero-pill">Halal · Withington, Manchester</span>
+      <h1 class="hero-title" id="heroTitle">
+        Manchester's Most<br><em>Instagrammable</em><br>Brunch.
+      </h1>
+      <p class="hero-tagline">
+        Golden sizzlers, fluffy stacks, and specialty coffee -<br>served with soul at 478 Wilmslow Road.
+      </p>
+      <div class="hero-ctas">
+        <a href="#find-us" class="btn-gold">Reserve a Table</a>
+        <a href="#menu" class="btn-outline">See the Menu</a>
+      </div>
+    </div>
+    <div class="hero-cats">
+      <span class="hero-cat">Coffee</span>
+      <span class="hero-cat">Brunch</span>
+      <span class="hero-cat">Sizzlers</span>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-bar"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal-l">
+          <span class="eyebrow">Our Story</span>
+          <h2 class="section-title">Where Manchester<br>Comes to Brunch</h2>
+          <p class="body-text">Tucked on Wilmslow Road in the heart of Withington, Biskits was born from a love of food done properly. We set out to create a place where every dish is loaded with flavour, every coffee is crafted with care, and every visit feels like a celebration.</p>
+          <p class="body-text">From our golden sizzler platters to our smothered benedicts and fluffy brioche stacks - everything on our menu is 100% Halal and made with ingredients we're proud of. This is brunch the way it should be: indulgent, beautiful, and utterly unforgettable.</p>
+          <div class="about-stats" id="statsRow">
+            <div class="stat">
+              <span class="stat-num" data-target="29" data-suffix="K+">29K+</span>
+              <span class="stat-lbl">Instagram followers</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-target="100" data-suffix="%">100%</span>
+              <span class="stat-lbl">Halal certified</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-target="4.8" data-suffix="&#9733;">4.8&#9733;</span>
+              <span class="stat-lbl">Google rating</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-img-wrap reveal-r">
+          <div class="about-img-clip" id="aImgClip">
+            <img src="https://placehold.co/580x500/7B2D3C/F2D9DE?text=Biskits+Interior" alt="Biskits interior - the signature rose wall">
+          </div>
+          <div class="halal-badge" id="halalBadge">
+            <span class="hb-main">Halal</span>
+            <span class="hb-sub">Certified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">The Menu</span>
+        <h2 class="section-title">Dishes Worth the Journey</h2>
+        <div class="gold-rule" style="margin:16px auto 18px;"></div>
+        <p class="section-sub">Crafted fresh, made with fire - every plate is built to impress</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card reveal d1" tabindex="0" role="article">
+          <div class="card-inner">
+            <div class="card-sheen"></div>
+            <div class="card-img">
+              <img src="https://placehold.co/420x224/5C2030/FAF0E6?text=Sizzler+Platter" alt="The Biskits Sizzler">
+              <span class="card-tag">Signature</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">The Biskits Sizzler</h3>
+              <p class="card-desc">Crispy halal beef strips, smothered in our house sauce, served sizzling hot with golden seasoned fries and a loaded side of your choice.</p>
+              <div class="card-footer">
+                <span class="card-price">£14.95</span>
+                <span class="card-halal"><span class="hdot"></span> 100% Halal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card reveal d2" tabindex="0" role="article">
+          <div class="card-inner">
+            <div class="card-sheen"></div>
+            <div class="card-img">
+              <img src="https://placehold.co/420x224/8B5060/FAF0E6?text=Brunch+Stack" alt="Fluffy Brunch Stack">
+              <span class="card-tag">Fan Favourite</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">Fluffy Brunch Stack</h3>
+              <p class="card-desc">Four towering buttermilk pancakes - fluffy inside, golden outside - loaded with seasonal fruit, Lotus cream, and a maple drizzle.</p>
+              <div class="card-footer">
+                <span class="card-price">£11.50</span>
+                <span class="card-halal"><span class="hdot"></span> 100% Halal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card reveal d3" tabindex="0" role="article">
+          <div class="card-inner">
+            <div class="card-sheen"></div>
+            <div class="card-img">
+              <img src="https://placehold.co/420x224/96763A/FAF0E6?text=Biskits+Benny" alt="Biskits Benny">
+              <span class="card-tag">Brunch Classic</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">Biskits Benny</h3>
+              <p class="card-desc">Toasted brioche muffin smothered in silky hollandaise, crowned with poached eggs and smoked halal turkey or sautéed spinach.</p>
+              <div class="card-footer">
+                <span class="card-price">£12.00</span>
+                <span class="card-halal"><span class="hdot"></span> 100% Halal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-cta reveal"><a href="#" class="btn-primary">View Full Menu</a></div>
+    </div>
+  </section>
+
+  <!-- ATMOSPHERE -->
+  <section class="atmo-section" id="atmosphere">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">The Vibe</span>
+        <h2 class="section-title">The Gram's Favourite Table</h2>
+        <div class="gold-rule" style="margin:16px auto 18px;"></div>
+        <p class="section-sub">A rose-tinted world where every corner is a photo waiting to happen</p>
+      </div>
+    </div>
+    <div class="atmo-scroll-outer" id="atmoOuter">
+      <div class="atmo-track" id="atmoTrack">
+        <div class="atmo-item" style="width:340px;height:460px;">
+          <img src="https://placehold.co/340x460/7B2D3C/F2D9DE?text=Rose+Wall" alt="Signature rose wall" style="width:340px;height:460px;">
+        </div>
+        <div class="atmo-item" style="width:280px;height:360px;margin-top:60px;">
+          <img src="https://placehold.co/280x360/C17A8A/FAF0E6?text=Food+Close+Up" alt="Food close up" style="width:280px;height:360px;">
+        </div>
+        <div class="atmo-item" style="width:360px;height:460px;">
+          <img src="https://placehold.co/360x460/B8943F/2C2C2C?text=Specialty+Coffee" alt="Specialty coffee" style="width:360px;height:460px;">
+        </div>
+        <div class="atmo-item" style="width:300px;height:380px;margin-top:40px;">
+          <img src="https://placehold.co/300x380/F2D9DE/7B2D3C?text=Interior+Detail" alt="Interior" style="width:300px;height:380px;">
+        </div>
+        <div class="atmo-item" style="width:320px;height:440px;">
+          <img src="https://placehold.co/320x440/2C2C2C/FAF0E6?text=Table+Setting" alt="Table setting" style="width:320px;height:440px;">
+        </div>
+        <div class="atmo-item" style="width:260px;height:340px;margin-top:80px;">
+          <img src="https://placehold.co/260x340/7B2D3C/B8943F?text=Dessert+Spread" alt="Desserts" style="width:260px;height:340px;">
+        </div>
+        <div class="atmo-item" style="width:380px;height:460px;">
+          <img src="https://placehold.co/380x460/C17A8A/2C2C2C?text=Brunch+Table" alt="Brunch table" style="width:380px;height:460px;">
+        </div>
+      </div>
+    </div>
+    <div class="atmo-hint">
+      <span>Drag to explore</span>
+      <svg class="atmo-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <svg class="atmo-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="t-section" id="testimonials">
+    <div class="big-q">"</div>
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="section-header reveal">
+        <span class="eyebrow">What People Say</span>
+        <h2 class="section-title">The Biskits Experience</h2>
+        <div class="gold-rule" style="margin:16px auto 0;"></div>
+      </div>
+      <div class="carousel reveal">
+        <div class="car-track" id="carTrack">
+          <div class="t-card">
+            <div class="stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+            <blockquote class="t-quote">"Absolutely phenomenal brunch. The sizzler arrived still popping and the flavour was insane. Hands down the best brunch spot in Manchester - and the décor? Unreal."</blockquote>
+            <p class="t-author">Sarah M.</p>
+            <p class="t-source">Google Review · 5 stars</p>
+          </div>
+          <div class="t-card">
+            <div class="stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+            <blockquote class="t-quote">"Came for the pancakes, stayed for the vibes. The fluffy brunch stack was loaded and absolutely divine. The staff were warm and the whole place felt like a treat."</blockquote>
+            <p class="t-author">Ayesha K.</p>
+            <p class="t-source">TripAdvisor · 5 stars</p>
+          </div>
+          <div class="t-card">
+            <div class="stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+            <blockquote class="t-quote">"Finally a Halal brunch spot that doesn't compromise on quality or presentation. Biskits is doing something truly special. The rose wall is stunning and the food matches it."</blockquote>
+            <p class="t-author">Omar J.</p>
+            <p class="t-source">Google Review · 5 stars</p>
+          </div>
+          <div class="t-card">
+            <div class="stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+            <blockquote class="t-quote">"We drove from Leeds just to try Biskits and it was 100% worth it. Everything was cooked to perfection - crispy, fluffy, and smothered in flavour. We'll be back every month."</blockquote>
+            <p class="t-author">Fatima R.</p>
+            <p class="t-source">Instagram · @biskitsmcr</p>
+          </div>
+        </div>
+      </div>
+      <div class="car-controls">
+        <button class="car-btn" id="prevBtn" aria-label="Previous">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="car-dots" id="carDots">
+          <button class="car-dot on" aria-label="1"></button>
+          <button class="car-dot" aria-label="2"></button>
+          <button class="car-dot" aria-label="3"></button>
+          <button class="car-dot" aria-label="4"></button>
+        </div>
+        <button class="car-btn" id="nextBtn" aria-label="Next">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band reveal">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h2>Ready for the best brunch<br>in <em>Manchester?</em></h2>
+          <p>Join thousands of happy diners on Wilmslow Road</p>
+        </div>
+        <div class="cta-divider"></div>
+        <div class="cta-actions">
+          <a href="#find-us" class="btn-gold">Reserve Your Table</a>
+          <a href="#menu" class="btn-outline">See the Menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIND US -->
+  <section class="find-section" id="find-us">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Find Us</span>
+        <h2 class="section-title">Come &amp; Eat With Us</h2>
+        <div class="gold-rule" style="margin:16px auto 18px;"></div>
+        <p class="section-sub">We're waiting for you on Wilmslow Road</p>
+      </div>
+      <div class="find-grid">
+        <div class="reveal-l">
+          <div class="info-block">
+            <p class="info-label">Address</p>
+            <p class="info-val">478 Wilmslow Road<br>Withington, Manchester<br>M20 3BG</p>
+          </div>
+          <div class="info-block">
+            <p class="info-label">Opening Hours</p>
+            <div class="hours-list">
+              <div class="hours-row"><span class="hours-day">Mon - Thu</span><span class="hours-time">9:00am - 9:00pm</span></div>
+              <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">9:00am - 10:00pm</span></div>
+              <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">8:00am - 10:00pm</span></div>
+              <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">8:00am - 9:00pm</span></div>
+            </div>
+          </div>
+          <div class="info-block">
+            <p class="info-label">Contact</p>
+            <p class="info-val">
+              <a href="tel:+441612345678">0161 234 5678</a><br>
+              <a href="mailto:hello@biskits.co.uk">hello@biskits.co.uk</a>
+            </p>
+          </div>
+          <div class="info-block">
+            <p class="info-label">Follow</p>
+            <p class="info-val"><a href="https://instagram.com/biskitsmcr" target="_blank" rel="noopener">@biskitsmcr</a> on Instagram</p>
+          </div>
+          <div class="find-ctas">
+            <a href="#" class="btn-gold">Reserve a Table</a>
+            <a href="#" class="btn-secondary">Order Now</a>
+          </div>
+        </div>
+        <div class="map-wrap reveal-r">
+          <iframe src="https://maps.google.com/maps?q=478+Wilmslow+Road+Withington+Manchester+M20+3BG&output=embed"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Biskits location"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-logo">
+          <img src="brand_assets/bikits_logo.jpg" alt="Biskits">
+          <p class="foot-tagline">Coffee · Brunch · Sizzlers</p>
+          <p class="foot-desc">Manchester's favourite Halal diner and brunch café - serving unforgettable flavours from the heart of Withington.</p>
+          <div class="social-row">
+            <a href="https://instagram.com/biskitsmcr" target="_blank" rel="noopener" class="social-a" aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-a" aria-label="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-a" aria-label="TikTok">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="foot-col-title">Navigate</p>
+          <ul class="foot-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#atmosphere">Gallery</a></li>
+            <li><a href="#find-us">Find Us</a></li>
+            <li><a href="#find-us">Reserve a Table</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-col-title">Visit Us</p>
+          <ul class="foot-links">
+            <li><a href="#">478 Wilmslow Road</a></li>
+            <li><a href="#">Withington, Manchester</a></li>
+            <li><a href="#">M20 3BG</a></li>
+          </ul>
+          <div style="margin-top:28px;">
+            <p class="foot-col-title">Get in Touch</p>
+            <ul class="foot-links">
+              <li><a href="tel:+441612345678">0161 234 5678</a></li>
+              <li><a href="mailto:hello@biskits.co.uk">hello@biskits.co.uk</a></li>
+              <li><a href="https://instagram.com/biskitsmcr" target="_blank" rel="noopener">@biskitsmcr</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p class="foot-copy">© 2026 Biskits Manchester. All rights reserved.</p>
+        <p class="foot-cert">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          100% Halal Certified
+        </p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+/* ===== HERO TITLE WORD SPLIT ===== */
+(function(){
+  const el = document.getElementById('heroTitle');
+  if (!el) return;
+  const lines = [
+    { words: ["Manchester's","Most"], italic: false, baseDelay: 0.5 },
+    { words: ["Instagrammable"],       italic: true,  baseDelay: 0.82 },
+    { words: ["Brunch."],              italic: false, baseDelay: 1.06 }
+  ];
+  el.innerHTML = lines.map(line =>
+    `<span style="display:block;">${
+      line.words.map((w, i) => {
+        const d = line.delay + i * 0.1;
+        const txt = line.italic ? `<em>${w}</em>` : w;
+        return `<span class="w-wrap"><span class="w-inner" style="animation-delay:${(line.baseDelay + i*0.1).toFixed(2)}s">${txt}</span></span>${i < line.words.length-1 ? '<span class="w-sp"> </span>' : ''}`;
+      }).join('')
+    }</span>`
+  ).join('');
+})();
+
+/* ===== CUSTOM CURSOR ===== */
+(function(){
+  if (window.matchMedia('(pointer:coarse)').matches) return;
+  const dot = document.getElementById('cDot');
+  const ring = document.getElementById('cRing');
+  if (!dot || !ring) return;
+  let mx=-100, my=-100, rx=-100, ry=-100;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; }, {passive:true});
+  (function tick(){
+    rx += (mx-rx)*0.11; ry += (my-ry)*0.11;
+    dot.style.transform  = `translate(${mx-4}px,${my-4}px)`;
+    ring.style.transform = `translate(${rx-18}px,${ry-18}px)`;
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button,.menu-card,.atmo-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { dot.classList.add('h'); ring.classList.add('h'); });
+    el.addEventListener('mouseleave', () => { dot.classList.remove('h'); ring.classList.remove('h'); });
+  });
+})();
+
+/* ===== SCROLL PROGRESS ===== */
+const prog = document.getElementById('scrollProg');
+function updateProg(){
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (prog && max > 0) prog.style.width = (window.scrollY/max*100)+'%';
+}
+
+/* ===== STICKY NAV ===== */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+  updateProg();
+}, {passive:true});
+
+/* ===== MOBILE MENU ===== */
+const mBtn = document.getElementById('mobileBtn');
+const navL = document.getElementById('navLinks');
+let open = false;
+mBtn.addEventListener('click', () => {
+  open = !open;
+  navL.classList.toggle('open', open);
+  mBtn.setAttribute('aria-expanded', open);
+});
+navL.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { open=false; navL.classList.remove('open'); }));
+
+/* ===== HERO MOUSE PARALLAX ===== */
+(function(){
+  if (window.matchMedia('(pointer:coarse)').matches) return;
+  const bg=document.getElementById('heroBg'), g1=document.getElementById('hg1'), g2=document.getElementById('hg2');
+  if (!bg) return;
+  document.addEventListener('mousemove', e => {
+    const dx=(e.clientX - window.innerWidth/2)/(window.innerWidth/2);
+    const dy=(e.clientY - window.innerHeight/2)/(window.innerHeight/2);
+    bg.style.transform = `translate(${dx*8}px,${dy*8}px) scale(1.02)`;
+    if (g1) g1.style.transform = `translate(${dx*20}px,${dy*15}px)`;
+    if (g2) g2.style.transform = `translate(${-dx*15}px,${-dy*10}px)`;
+  }, {passive:true});
+})();
+
+/* ===== FLOATING PARTICLES ===== */
+(function(){
+  const c = document.getElementById('hero-particles');
+  if (!c) return;
+  for (let i=0; i<14; i++){
+    const p = document.createElement('div');
+    const sz = Math.random()*3+2;
+    const dur = Math.random()*8+7;
+    const del = Math.random()*8;
+    const dx = (Math.random()-.5)*100;
+    p.style.cssText = `position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;background:var(--color-accent);left:${Math.random()*100}%;bottom:-10px;opacity:0;--dx:${dx}px;animation:particleFly ${dur}s linear ${del}s infinite;`;
+    c.appendChild(p);
+  }
+})();
+
+/* ===== SCROLL REVEAL ===== */
+const revEls = document.querySelectorAll('.reveal,.reveal-l,.reveal-r');
+const imgClip = document.getElementById('aImgClip');
+const badge   = document.getElementById('halalBadge');
+
+if (navigator.webdriver) {
+  revEls.forEach(e => e.classList.add('in'));
+  if (imgClip) imgClip.classList.add('in');
+  if (badge) badge.classList.add('in');
+} else {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revEls.forEach(e => obs.observe(e));
+
+  if (imgClip) {
+    const io = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        imgClip.classList.add('in');
+        setTimeout(() => badge && badge.classList.add('in'), 600);
+        io.disconnect();
+      }
+    }, { threshold: 0.2 });
+    io.observe(imgClip);
+  }
+}
+
+/* ===== COUNT-UP STATS ===== */
+(function(){
+  const row = document.getElementById('statsRow');
+  if (!row || navigator.webdriver) return;
+  let done = false;
+  new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting || done) return;
+    done = true;
+    row.querySelectorAll('.stat-num[data-target]').forEach(el => {
+      const target  = parseFloat(el.dataset.target);
+      const suffix  = el.dataset.suffix || '';
+      const final   = el.textContent;
+      const dur     = 1800;
+      const start   = performance.now();
+      const isFloat = target % 1 !== 0;
+      (function step(now){
+        const p    = Math.min((now-start)/dur, 1);
+        const ease = 1 - Math.pow(1-p, 3);
+        const val  = ease * target;
+        el.textContent = (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = final;
+      })(start);
+    });
+  }, { threshold: 0.5 }).observe(row);
+})();
+
+/* ===== 3D CARD TILT ===== */
+(function(){
+  if (window.matchMedia('(pointer:coarse)').matches) return;
+  document.querySelectorAll('.menu-card').forEach(card => {
+    let raf;
+    card.addEventListener('mousemove', e => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r  = card.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width/2)  / (r.width/2);
+        const dy = (e.clientY - r.top  - r.height/2) / (r.height/2);
+        card.style.transform  = `perspective(900px) rotateY(${dx*7}deg) rotateX(${-dy*5}deg) translateZ(12px) scale(1.02)`;
+        card.style.boxShadow  = `${-dx*10}px ${dy*10}px 44px rgba(123,45,60,0.22)`;
+        card.style.transition = 'box-shadow .1s ease';
+      });
+    });
+    card.addEventListener('mouseleave', () => {
+      cancelAnimationFrame(raf);
+      card.style.transition = 'transform .6s cubic-bezier(0.34,1.56,0.64,1), box-shadow .4s ease';
+      card.style.transform  = '';
+      card.style.boxShadow  = '';
+    });
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'none';
+    });
+  });
+})();
+
+/* ===== ATMOSPHERE DRAG SCROLL ===== */
+(function(){
+  const outer = document.getElementById('atmoOuter');
+  const track = document.getElementById('atmoTrack');
+  if (!outer || !track) return;
+  let isDown=false, startX=0, scrollLeft=0;
+  outer.addEventListener('mousedown', e => { isDown=true; outer.classList.add('grabbing'); startX=e.pageX-outer.offsetLeft; scrollLeft=outer.scrollLeft; });
+  document.addEventListener('mouseup',  () => { isDown=false; outer.classList.remove('grabbing'); });
+  document.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    outer.scrollLeft = scrollLeft - (e.pageX - outer.offsetLeft - startX)*1.4;
+  });
+  let tStart=0, tScroll=0;
+  outer.addEventListener('touchstart', e => { tStart=e.touches[0].clientX; tScroll=outer.scrollLeft; }, {passive:true});
+  outer.addEventListener('touchmove',  e => { outer.scrollLeft = tScroll-(e.touches[0].clientX-tStart); }, {passive:true});
+})();
+
+/* ===== CAROUSEL ===== */
+const carTrack = document.getElementById('carTrack');
+const dots     = document.querySelectorAll('.car-dot');
+let cur=0;
+const total=dots.length;
+
+function goTo(i){
+  cur = ((i%total)+total)%total;
+  carTrack.style.transform = `translateX(-${cur*100}%)`;
+  dots.forEach((d,j) => d.classList.toggle('on', j===cur));
+  /* re-trigger star pop */
+  carTrack.children[cur].querySelectorAll('.star').forEach(s => {
+    s.style.animation='none'; s.offsetHeight; s.style.animation='starPop .45s cubic-bezier(0.34,1.56,0.64,1) both';
+  });
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => goTo(cur-1));
+document.getElementById('nextBtn').addEventListener('click', () => goTo(cur+1));
+dots.forEach((d,i) => d.addEventListener('click', () => goTo(i)));
+
+let ap = setInterval(() => goTo(cur+1), 5500);
+carTrack.addEventListener('mouseenter', () => clearInterval(ap));
+carTrack.addEventListener('mouseleave', () => { ap=setInterval(() => goTo(cur+1), 5500); });
+
+let tX=0;
+carTrack.addEventListener('touchstart', e => { tX=e.touches[0].clientX; }, {passive:true});
+carTrack.addEventListener('touchend',   e => { if (Math.abs(e.changedTouches[0].clientX-tX)>50) goTo(e.changedTouches[0].clientX<tX?cur+1:cur-1); });
+</script>
+</body>
+</html>
